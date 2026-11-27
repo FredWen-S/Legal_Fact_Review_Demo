@@ -383,6 +383,16 @@ The runner reads `demo_cases/cases_manifest.json`, uses the normal workflow path
 
 These cases are for engineering regression and demo explainability. They are not legal advice and are not evidence of production legal-review accuracy.
 
+## Web Preview
+
+A static, read-only preview of the five synthetic demo cases runs on the portfolio site at `/projects/legal-review`. Its data is produced by the real pipeline (offline: mock extraction, lexical retrieval):
+
+```powershell
+python scripts/export_web_demo.py --out <portfolio>/public/demos/legal-review
+```
+
+This writes `cases.json` (document paragraphs, findings, extracted entities, retrieval results, reference inputs) plus the exported HTML report for each case. Re-run it whenever review rules or demo cases change.
+
 ## Tests
 
 Run the focused verification suite:
